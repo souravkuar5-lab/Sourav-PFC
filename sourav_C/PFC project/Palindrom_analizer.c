@@ -2,36 +2,36 @@
 #include <string.h>
 
 int main() {
-    char str[100], rev[100];
-    int i, len, flag = 1;
+    char text[100], mirror[100];
+    int index, size;
+    int check = 1;
 
-    printf("Enter a string: ");
-    scanf("%s", str);
+    printf("Enter any string: ");
+    scanf("%s", text);
 
-    len = strlen(str);
+    size = strlen(text);
 
-    // Reverse the string
-    for (i = 0; i < len; i++) {
-        rev[i] = str[len - i - 1];
+    // Creating reverse string
+    for (index = 0; index < size; index++) {
+        mirror[index] = text[size - index - 1];
     }
-    rev[len] = '\0';
+    mirror[size] = '\0';
 
-    // Check palindrome
-    for (i = 0; i < len; i++) {
-        if (str[i] != rev[i]) {
-            flag = 0;
+    // Comparing original and reverse string
+    for (index = 0; index < size; index++) {
+        if (text[index] != mirror[index]) {
+            check = 0;
             break;
         }
     }
 
-    // Output
-    printf("\nOriginal String: %s", str);
-    printf("\nReversed String: %s", rev);
+    printf("\nInput String: %s", text);
+    printf("\nReverse String: %s", mirror);
 
-    if (flag)
-        printf("\nResult: The string is a Palindrome.");
+    if (check == 1)
+        printf("\nOutput: Given string is Palindrome.");
     else
-        printf("\nResult: The string is NOT a Palindrome.");
+        printf("\nOutput: Given string is NOT Palindrome.");
 
     return 0;
 }
